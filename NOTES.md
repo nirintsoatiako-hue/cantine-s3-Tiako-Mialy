@@ -5,7 +5,7 @@
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
 | ANDRIAMAHEFARIVO Tiako Nirintsoa | | 4736 | nirintsoatiako-hue|
-| Étudiant B | | ETU | |
+| RANRIAMAHAZOMANANA Harivelo Sarobidy Mialy| | 5084 | harivelomialy22-beep |
 
 Adresse du dépôt public : 
 
@@ -101,3 +101,4 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 1. En PHP, `0.1 + 0.2 == 0.3` donne `false` : les nombres à virgule sont stockés en binaire et 0,1 ou 0,2 n'ont pas de représentation exacte, donc la somme vaut environ 0,30000000000000004. Pour de l'argent, ces petites erreurs s'accumulent et faussent les totaux ou les comparaisons. Les entiers (Ariary) sont exacts.
 2. Si on supprimait la ligne, on perdrait par exemple le montant d'origine de la réservation et la date d'annulation (aussi le montant remboursé, le client concerné et la date de réservation). On ne pourrait plus justifier un remboursement ni compter les annulations ; le statut `annulee` garde l'historique.
 3. Avec la date en paramètre, les tests donnent toujours le même résultat quel que soit le jour où on les passe (reproductibilité), et on peut tester les cas limites (début dans 2 jours, 7 jours avant, réservation déjà commencée) en changeant simplement la date, sans attendre ni modifier l'horloge du serveur.
+
