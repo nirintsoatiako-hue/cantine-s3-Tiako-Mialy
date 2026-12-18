@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 use App\Dates;
 use App\Validation;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -59,8 +60,10 @@ Flight::route('POST /reserver', function () {
 
     // T2 : R1 puis R2 ; le premier refus s'affiche seul et n'enregistre rien.
     // TODO T3 : R3 et R4, à ajouter après R2.
-    $erreur = Validation::saisies($pdo, $client, $couverts, $menu)
-        ?? Validation::dates($debut, $fin);
+     $erreur = Validation::saisies($pdo, $client, $couverts, $menu)
+        ?? Validation::dates($debut, $fin)
+        ?? Disponibilite::delai($dateJour, $debut)
+        ?? Disponibilite::capacite($pdo, $debut, $fin, (int) $couverts);
 
     if ($erreur !== null) {
         afficher($erreur, 'erreur', $saisie, $dateJour);
