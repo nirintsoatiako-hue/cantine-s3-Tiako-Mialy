@@ -63,7 +63,8 @@ Flight::route('POST /reserver', function () {
      $erreur = Validation::saisies($pdo, $client, $couverts, $menu)
         ?? Validation::dates($debut, $fin)
         ?? Disponibilite::delai($dateJour, $debut)
-        ?? Disponibilite::capacite($pdo, $debut, $fin, (int) $couverts);
+        ?? Disponibilite::capacite($pdo, $debut, $fin, (int) $couverts)
+        ?? Disponibilite::chevauchement($pdo, $client, $debut, $fin);
 
     if ($erreur !== null) {
         afficher($erreur, 'erreur', $saisie, $dateJour);
